@@ -56,6 +56,7 @@ def test_source_manifests_and_signed_build_are_accepted_by_lanius(
         "lanius.parameter-analyzer",
         "lanius.protobuf-editor",
         "lanius.request-randomizer",
+        "lanius.screenshot",
         "lanius.security-headers",
     }
     for plugin in verified["plugins"]:

@@ -68,7 +68,15 @@ re-encodes edits (frame lengths, base64, `Content-Length`). Binary bodies are
 byte-exact with protobuf/gRPC Content-Types on a Lanius that reads those as
 single bytes. It sends no requests. Requires Lanius SDK 1.7.
 
-All seven plugins are independent Lanius SDK implementations and make no
+### Screenshot
+
+Adds `navigate` and `capture` tools to the local HTTP MCP endpoint so an agent
+writing a report can open HTTP history, Replay or another view and attach a
+PNG of the Lanius window. Captures are returned to the agent and saved
+locally without replacing existing files. Requires Lanius SDK 1.8 and the
+macOS desktop app.
+
+All eight plugins are independent Lanius SDK implementations and make no
 outbound connections of their own. Parameter Analyzer's active probes use
 the host's explicitly started scanner and Replay path. Dynamic Audit does the
 same and requires Lanius SDK 1.6 for Target site actions.
