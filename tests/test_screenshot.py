@@ -6,6 +6,7 @@ import json
 
 import pytest
 
+from app.db.store import FlowRecord, FlowStore
 from app.plugin_registry import ContributionRegistry
 from lanius_sdk import PluginApiError
 from conftest import load_plugin
@@ -14,8 +15,8 @@ plugin = load_plugin("lanius.screenshot")
 PNG = b"\x89PNG\r\n\x1a\n" + b"pixels"
 
 
-def _registry(requests: list[tuple[str, dict]]) -> ContributionRegistry:
-    registry = ContributionRegistry(None)
+def _registry(requests: list[tuple[str, dict]], store: FlowStore | None = None) -> ContributionRegistry:
+    registry = ContributionRegistry(store)
 
     async def ui_request(action: str, params: dict, *, owner: str) -> dict:
         assert owner == "lanius.screenshot"
@@ -75,3 +76,32 @@ def test_capture_requires_declared_permission() -> None:
     plugin.activate(registry.context("lanius.screenshot"))
     with pytest.raises(PluginApiError, match="ui.capture"):
         asyncio.run(_call(registry, "capture", {}))
+
+
+def test_navigate_opens_a_flow_in_history(tmp_path) -> None:
+    store = FlowStore(tmp_path / "flows.sqlite")
+    store.upsert(FlowRecord(id="evidence"))
+    requests: list[tuple[str, dict]] = []
+    registry = _registry(requests, store)
+
+    opened = asyncio.run(_call(registry, "navigate", {"tab": "history", "flow_id": "evidence"}))
+    assert json.loads(opened.content[0].text) == {"tab": "history", "flow_id": "evidence"}
+    assert requests == [("navigate", {"tab": "history", "flow": "evidence"})]
+    with pytest.raises(PluginApiError, match="not found"):
+        asyncio.run(_call(registry, "navigate", {"tab": "history", "flow_id": "missing"}))
+
+
+def test_navigate_explains_when_lanius_cannot_open_flows() -> None:
+    registry = ContributionRegistry(None)
+    context = registry.context("lanius.screenshot", permissions=["ui.navigate", "ui.capture"])
+    opened: list[str] = []
+
+    async def navigate(tab: str) -> None:
+        opened.append(tab)
+
+    context.ui.navigate = navigate  # type: ignore[method-assign]
+    plugin.activate(context)
+    with pytest.raises(PluginApiError, match="update Lanius"):
+        asyncio.run(_call(registry, "navigate", {"tab": "history", "flow_id": "evidence"}))
+    asyncio.run(_call(registry, "navigate", {"tab": "history"}))
+    assert opened == ["history"]

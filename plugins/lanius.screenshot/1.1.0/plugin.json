@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "lanius.screenshot",
+  "name": "Screenshot",
+  "version": "1.1.0",
+  "description": "Lets MCP agents open a workspace view or a captured flow and capture the Lanius window for reports.",
+  "author": {
+    "name": "Lanius"
+  },
+  "published_at": "2026-12-08T07:00:00Z",
+  "categories": [
+    "utility",
+    "reporting"
+  ],
+  "compatibility": {
+    "lanius": ">=0.9,<1",
+    "sdk": ">=1.8,<2"
+  },
+  "backend": {
+    "runtime": "trusted",
+    "entrypoint": "plugin.py"
+  },
+  "permissions": [
+    "ui.navigate",
+    "ui.capture"
+  ],
+  "integrity": {
+    "files": {
+      "plugin.py": "67654b8b907acfb7d8043bcc6e87a8298ea6e08762546ac85b1224f8fc321550"
+    }
+  }
+}

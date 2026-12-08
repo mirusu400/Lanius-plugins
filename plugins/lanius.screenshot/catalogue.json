@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "lanius.screenshot",
-  "details": "Adds two tools to Lanius's local HTTP MCP endpoint so an agent writing a report can attach evidence: navigate opens HTTP history, Replay, Intercept or another workspace view, and capture returns a PNG of the window as shown and saves it to a chosen absolute path or the plugin's save folder. Each capture shows a notice in Lanius. Settings and Plugins cannot be opened, existing files are never replaced, and the plugin opens no network connection of its own. Requires the macOS desktop app.",
+  "details": "Adds two tools to Lanius's local HTTP MCP endpoint so an agent writing a report can attach evidence: navigate opens HTTP history, Replay, Intercept or another workspace view, or a captured flow with its request and response shown, and capture returns a PNG of the window as shown and saves it to a chosen absolute path or the plugin's save folder. Each capture shows a notice in Lanius. Settings and Plugins cannot be opened, existing files are never replaced, and the plugin opens no network connection of its own. Requires the Lanius desktop app on macOS, Windows or Linux.",
   "homepage": "https://github.com/mirusu400/Lanius-plugins/tree/main/plugins/lanius.screenshot",
   "icon": "icon.png"
 }

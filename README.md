@@ -71,10 +71,10 @@ single bytes. It sends no requests. Requires Lanius SDK 1.7.
 ### Screenshot
 
 Adds `navigate` and `capture` tools to the local HTTP MCP endpoint so an agent
-writing a report can open HTTP history, Replay or another view and attach a
-PNG of the Lanius window. Captures are returned to the agent and saved
-locally without replacing existing files. Requires Lanius SDK 1.8 and the
-macOS desktop app.
+writing a report can open HTTP history, Replay, another view or one captured
+request and response, and attach a PNG of the Lanius window. Captures are
+returned to the agent and saved locally without replacing existing files.
+Requires Lanius SDK 1.8 and the desktop app on macOS, Windows or Linux.
 
 All eight plugins are independent Lanius SDK implementations and make no
 outbound connections of their own. Parameter Analyzer's active probes use
