@@ -7,3 +7,5 @@ pytest>=9.1
 pytest-asyncio>=1.4
 # Current Lanius response preview imports python-zstandard directly.
 zstandard>=0.25.0
+# Current Lanius plugin catalogue verification imports httpx directly.
+httpx>=0.28
